@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LearnCards">
+  <meta name="description" content="Офлайн-тренажёр для собеседований DevOps">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/cards-192.png">
+  <link rel="apple-touch-icon" href="./icons/cards-180.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+  <title>LearnCards — тренажёр DevOps</title>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-cards" viewBox="0 0 24 24"><path d="M3 16 1.8 6.8a2 2 0 0 1 1.7-2.2l12-1.6a2 2 0 0 1 2.2 1.7"/><rect x="6" y="8" width="16" height="13" rx="2.5"/><path d="m11 14.5 2 2 4-4"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7.5M3 5v6h6M12 7v5l3 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="17" y="8" width="4" height="13" rx="1"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.9-9.9 7 7 0 0 1 13.5 1.1A4.5 4.5 0 0 1 18 18H6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="i-networks" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-docker" viewBox="0 0 24 24"><path d="M4 6.5 12 2l8 4.5v11L12 22l-8-4.5zM4 6.5l8 5 8-5M12 11.5V22M8 4.25l8 4.85"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 7.5v9M18 8.5c0 8-12 2-12 8"/></symbol>
+    <symbol id="i-postgres" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-13M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M8 3v6H2m20 0h-6V3M2 15h6v6m8 0v-6h6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9Zm1 4h4"/></symbol>
+    <symbol id="i-correct" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-partial" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-missed" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="art" aria-hidden="true"></span>LearnCards</div>
+      <nav id="navigation" aria-label="Разделы">
+        <button data-view="train" aria-current="page"><svg aria-hidden="true"><use href="#i-cards"/></svg>Тренировка</button>
+        <button data-view="review"><svg aria-hidden="true"><use href="#i-review"/></svg>Повторение<span id="badge" hidden></span></button>
+        <button data-view="stats"><svg aria-hidden="true"><use href="#i-chart"/></svg>Статистика</button>
+      </nav>
+      <div class="tools">
+        <div class="status" role="status">
+          <svg aria-hidden="true"><use href="#i-cloud"/></svg>
+          <span id="offline">Подготовка…</span>
+        </div>
+        <button id="export" class="icon-button" aria-label="Экспорт прогресса" title="Экспорт прогресса в JSON">
+          <svg aria-hidden="true"><use href="#i-export"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 class="sr-only" id="heading">Тренировка</h1>
+    <p id="notice" role="status" hidden></p>
+    <aside class="sidebar" aria-label="Выбор темы">
+      <h2>Темы</h2>
+      <div id="topics" role="group" aria-label="Темы"></div>
+      <label id="mobile-topic" class="mobile-topic">
+        <svg aria-hidden="true"><use id="topic-symbol" href="#i-all"/></svg>
+        <select id="topic" aria-label="Тема"></select>
+        <svg aria-hidden="true"><use href="#i-down"/></svg>
+      </label>
+      <div class="coverage">
+        <div><span id="progress-label">Пройдено</span><strong id="progress-value"></strong></div>
+        <progress id="progress" aria-labelledby="progress-label" value="0" max="156"></progress>
+      </div>
+    </aside>
+
+    <section id="study" aria-label="Карточка">
+      <div id="review-heading" class="section-title" hidden>
+        <h2>Вопросы для повторения</h2>
+        <span id="remaining"></span>
+      </div>
+      <div class="deck">
+        <article class="card" id="card" aria-labelledby="question">
+          <div class="card-meta">
+            <span id="card-topic"></span>
+            <span id="number"></span>
+            <span id="difficulty"></span>
+            <button id="focus" class="icon-button" aria-label="Режим фокуса" aria-pressed="false" title="Режим фокуса">
+              <svg aria-hidden="true"><use href="#i-expand"/></svg>
+            </button>
+          </div>
+          <div class="prompt">
+            <div class="art" aria-hidden="true"></div>
+            <h2 id="question" tabindex="-1" aria-live="polite">Загружаем карточки…</h2>
+          </div>
+          <div id="answer" hidden>
+            <div class="answer-heading">
+              <h3 id="answer-title" tabindex="-1">Короткий ответ</h3>
+              <div id="history" role="group" aria-label="Предыдущие оценки вопроса" hidden>
+                <span class="correct" title="Ответил"><svg aria-hidden="true"><use href="#i-correct"/></svg><span class="sr-only">Ответил</span><strong></strong></span>
+                <span class="partial" title="Частично"><svg aria-hidden="true"><use href="#i-partial"/></svg><span class="sr-only">Частично</span><strong></strong></span>
+                <span class="missed" title="Не ответил"><svg aria-hidden="true"><use href="#i-missed"/></svg><span class="sr-only">Не ответил</span><strong></strong></span>
+              </div>
+            </div>
+            <p id="short-answer"></p>
+            <div class="example">
+              <h3><svg aria-hidden="true"><use href="#i-bulb"/></svg>На практике</h3>
+              <p id="practical"></p>
+            </div>
+          </div>
+          <div id="actions" class="actions">
+            <button id="reveal" class="primary" aria-controls="answer">
+              <svg aria-hidden="true"><use href="#i-eye"/></svg>Проверить
+            </button>
+            <button id="skip" class="secondary">Пропустить<svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+          <div id="rating" class="rating" role="group" aria-label="Оценить ответ" hidden>
+            <button data-rating="missed"><svg aria-hidden="true"><use href="#i-missed"/></svg>Не ответил</button>
+            <button data-rating="partial"><svg aria-hidden="true"><use href="#i-partial"/></svg>Частично</button>
+            <button data-rating="correct"><svg aria-hidden="true"><use href="#i-correct"/></svg>Ответил</button>
+          </div>
+        </article>
+        <div class="card empty" id="empty" hidden>
+          <div class="art" aria-hidden="true"></div>
+          <h2 id="empty-title" tabindex="-1">Пока нечего повторять</h2>
+          <p>Сюда попадают вопросы с последней оценкой «Не ответил» или «Частично».</p>
+          <button id="review-all" class="secondary" hidden>Повторить по всем темам</button>
+          <button id="resume" class="primary">К тренировке</button>
+        </div>
+      </div>
+      <div class="shortcuts" id="question-keys">
+        <span><kbd>Пробел</kbd> Проверить</span>
+        <span id="skip-key"><kbd>→</kbd> Пропустить</span>
+      </div>
+      <div class="shortcuts" id="rating-keys" hidden>
+        <span><kbd>1</kbd> Не ответил</span>
+        <span><kbd>2</kbd> Частично</span>
+        <span><kbd>3</kbd> Ответил</span>
+      </div>
+    </section>
+
+    <section id="statistics" aria-label="Статистика" hidden>
+      <div class="section-title">
+        <button id="overview" class="icon-button" aria-label="Статистика по всем темам" title="Все темы" hidden>
+          <svg aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <h2 id="stats-title" tabindex="-1">Статистика</h2>
+        <button id="repeat" class="primary"><svg aria-hidden="true"><use href="#i-review"/></svg><span></span></button>
+      </div>
+      <div class="summary">
+        <div><span>Всего ответов</span><strong id="attempts"></strong></div>
+        <div class="correct"><span>Ответил</span><strong id="correct"></strong></div>
+        <div class="partial"><span>Частично</span><strong id="partial"></strong></div>
+        <div class="missed"><span>Не ответил</span><strong id="missed"></strong></div>
+      </div>
+      <div class="breakdown">
+        <div class="list-tools">
+          <h3 id="list-title">По темам</h3>
+          <label id="review-filter" hidden><input type="checkbox" id="only-review">Для повторения</label>
+        </div>
+        <table aria-labelledby="list-title">
+          <thead>
+            <tr>
+              <th id="item-label" scope="col">Тема</th>
+              <th scope="col" class="correct"><svg aria-hidden="true"><use href="#i-correct"/></svg><span>Ответил</span></th>
+              <th scope="col" class="partial"><svg aria-hidden="true"><use href="#i-partial"/></svg><span>Частично</span></th>
+              <th scope="col" class="missed"><svg aria-hidden="true"><use href="#i-missed"/></svg><span>Не ответил</span></th>
+              <th aria-label="Открыть" scope="col"></th>
+            </tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p id="no-results" hidden>В этой теме пока нечего повторять.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
