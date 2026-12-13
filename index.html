@@ -96,18 +96,23 @@
             <h2 id="question" tabindex="-1" aria-live="polite">Загружаем карточки…</h2>
           </div>
           <div id="answer" hidden>
-            <div class="answer-heading">
-              <h3 id="answer-title" tabindex="-1">Короткий ответ</h3>
-              <div id="history" role="group" aria-label="Предыдущие оценки вопроса" hidden>
-                <span class="correct" title="Ответил"><svg aria-hidden="true"><use href="#i-correct"/></svg><span class="sr-only">Ответил</span><strong></strong></span>
-                <span class="partial" title="Частично"><svg aria-hidden="true"><use href="#i-partial"/></svg><span class="sr-only">Частично</span><strong></strong></span>
-                <span class="missed" title="Не ответил"><svg aria-hidden="true"><use href="#i-missed"/></svg><span class="sr-only">Не ответил</span><strong></strong></span>
-              </div>
-            </div>
+            <h3>
+              <button id="answer-toggle" type="button" aria-expanded="false" aria-controls="answer-details">
+                <span id="answer-title">Краткий ответ</span>
+                <span class="answer-action"><span id="answer-action">Подробнее</span><svg aria-hidden="true"><use href="#i-down"/></svg></span>
+              </button>
+            </h3>
             <p id="short-answer"></p>
+            <p id="answer-details" hidden></p>
             <div class="example">
               <h3><svg aria-hidden="true"><use href="#i-bulb"/></svg>На практике</h3>
               <p id="practical"></p>
+            </div>
+            <div id="history" role="group" aria-label="Предыдущие оценки вопроса" hidden>
+              Ранее
+              <span class="correct" title="Ответил"><svg aria-hidden="true"><use href="#i-correct"/></svg><span class="sr-only">Ответил</span><strong></strong></span>
+              <span class="partial" title="Частично"><svg aria-hidden="true"><use href="#i-partial"/></svg><span class="sr-only">Частично</span><strong></strong></span>
+              <span class="missed" title="Не ответил"><svg aria-hidden="true"><use href="#i-missed"/></svg><span class="sr-only">Не ответил</span><strong></strong></span>
             </div>
           </div>
           <div id="actions" class="actions">

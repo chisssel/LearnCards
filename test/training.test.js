@@ -10,6 +10,14 @@ test('card IDs are unique and every topic can be trained', () => {
   }
 });
 
+test('every active question has a distinct explanation for the full answer', () => {
+  for (const { id, answer, details, practical } of cards) {
+    assert.ok(details?.trim(), 'Missing answer details for ' + id);
+    assert.notEqual(details.trim(), answer.trim(), id);
+    assert.notEqual(details.trim(), practical.trim(), id);
+  }
+});
+
 test('card numbers follow the supplied deck order', () => {
   const deckCounts = { linux: 41, networks: 35, docker: 32, git: 35, postgres: 13 };
   assert.deepEqual(Object.keys(topics), Object.keys(deckCounts));

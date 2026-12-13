@@ -116,12 +116,21 @@ function renderCard(deck, previousId, requestedCard) {
   elements.difficulty.textContent = difficultyLabels[activeCard.difficulty] ?? '';
   elements.question.textContent = activeCard.question;
   elements['short-answer'].textContent = activeCard.answer;
+  elements['answer-details'].textContent = activeCard.details;
+  setAnswerExpanded(false);
   elements.practical.textContent = activeCard.practical;
   elements.answer.hidden = true;
   elements.rating.hidden = true;
   elements.actions.hidden = false;
   elements.skip.hidden = pool.length < 2;
   elements['skip-key'].hidden = pool.length < 2;
+}
+
+function setAnswerExpanded(expanded) {
+  elements['answer-details'].hidden = !expanded;
+  elements['answer-toggle'].setAttribute('aria-expanded', String(expanded));
+  elements['answer-title'].textContent = expanded ? 'Полный ответ' : 'Краткий ответ';
+  elements['answer-action'].textContent = expanded ? 'Свернуть' : 'Подробнее';
 }
 
 function reveal() {
@@ -139,7 +148,7 @@ function reveal() {
   elements.actions.hidden = true;
   elements['question-keys'].hidden = true;
   elements['rating-keys'].hidden = false;
-  elements['answer-title'].focus({ preventScroll: true });
+  elements['answer-toggle'].focus({ preventScroll: true });
   elements.card.scrollIntoView({ block: 'nearest' });
 }
 
@@ -294,6 +303,7 @@ elements.focus.addEventListener('click', () => {
   focusQuestion();
 });
 elements.reveal.addEventListener('click', reveal);
+elements['answer-toggle'].addEventListener('click', () => setAnswerExpanded(elements['answer-details'].hidden));
 elements.skip.addEventListener('click', () => nextCard());
 elements.rating.addEventListener('click', event => {
   const button = event.target.closest('button[data-rating]');
@@ -303,7 +313,7 @@ elements.rating.addEventListener('click', event => {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') setFocusMode(false);
   if (view === 'stats' || !activeCard || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.target.closest('select, input, button:focus-visible')) return;
+  if (event.target.closest('select, input, button:focus-visible:not(#answer-toggle)')) return;
   if (event.code === 'Space' && !revealed) {
     event.preventDefault();
     reveal();
